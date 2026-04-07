@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avenue Tax+ Audit Associates</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --gold-dark: #8B6914;
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E45;
+    --navy-light: #243B55;
+    --cream: #FAF7F2;
+    --cream-dark: #F0EBE0;
+    --text-dark: #1A1A1A;
+    --text-mid: #4A4A4A;
+    --text-light: #8A8A8A;
+    --white: #FFFFFF;
+    --success: #2D6A4F;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,27,42,0.97);
+    backdrop-filter: blur(12px);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.3rem;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span {
+    color: var(--white);
+    font-size: 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+    display: block;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-top: -2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy) !important;
+    padding: 8px 20px;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 80px,
+        rgba(201,168,76,0.04) 80px,
+        rgba(201,168,76,0.04) 81px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 80px,
+        rgba(201,168,76,0.04) 80px,
+        rgba(201,168,76,0.04) 81px
+      );
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10% 6% 10% 10%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+  }
+
+  .hero h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    color: rgba(255,255,255,0.55);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 14px 32px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    padding: 14px 32px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.25);
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 700;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10%;
+  }
+
+  .hero-card-stack {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .hero-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    backdrop-filter: blur(4px);
+  }
+
+  .hero-card-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(201,168,76,0.15);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .hero-card h3 {
+    color: var(--white);
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-card p {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .kra-seal {
+    position: absolute;
+    bottom: 10%;
+    right: 5%;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .kra-seal span {
+    font-size: 0.6rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 10%; }
+
+  .section-tag {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--gold-dark);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-title.light { color: var(--white); }
+
+  .section-sub {
+    color: var(--text-mid);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  .section-sub.light { color: rgba(255,255,255,0.55); }
+
+  /* SERVICES */
+  .services-section { background: var(--white); }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--cream-dark);
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+
+  .service-card:hover { background: var(--cream); }
+  .service-card:hover::after { width: 100%; }
+
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--cream-dark);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .service-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .service-card p {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+  }
+
+  .service-tag {
+    font-size: 0.72rem;
+    background: var(--cream);
+    color: var(--text-mid);
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--cream-dark);
+  }
+
+  /* ABOUT */
+  .about-section {
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-left {}
+
+  .about-features {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .about-feature {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .feature-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .feature-text strong {
+    display: block;
+    color: var(--white);
+    font-size: 0.92rem;
+    margin-bottom: 2px;
+  }
+
+  .feature-text span {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.83rem;
+    font-weight: 300;
+  }
+
+  .about-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .about-cert {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .cert-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .cert-text strong {
+    display: block;
+    color: var(--white);
+    font-size: 0.9rem;
+  }
+
+  .cert-text span {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.8rem;
+  }
+
+  /* TAXATION DETAIL */
+  .tax-section { background: var(--cream); }
+
+  .tax-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+
+  .tax-col {}
+
+  .tax-col h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--navy);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+
+  .tax-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .tax-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .tax-list li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 1rem;
+  }
+
+  .process-step {
+    display: flex;
+    gap: 1.25rem;
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+
+  .step-line-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .step-circle {
+    width: 32px;
+    height: 32px;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .step-connector {
+    width: 1px;
+    flex: 1;
+    background: var(--cream-dark);
+    margin-top: 4px;
+  }
+
+  .process-step:last-child .step-connector { display: none; }
+
+  .step-content {}
+
+  .step-content strong {
+    display: block;
+    color: var(--navy);
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .step-content span {
+    color: var(--text-light);
+    font-size: 0.82rem;
+    font-weight: 300;
+  }
+
+  /* CLIENTS */
+  .clients-section {
+    background: var(--navy);
+    padding: 5rem 10%;
+    text-align: center;
+  }
+
+  .clients-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+
+  .client-pill {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    color: rgba(255,255,255,0.6);
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 0.83rem;
+    letter-spacing: 0.03em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .client-pill:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* DEADLINES */
+  .deadlines-section {
+    background: var(--cream-dark);
+    padding: 4rem 10%;
+  }
+
+  .deadlines-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .deadline-card {
+    background: var(--white);
+    border-radius: 4px;
+    padding: 1.25rem;
+    border-top: 3px solid var(--gold);
+    text-align: center;
+  }
+
+  .deadline-card .date {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--navy);
+    font-weight: 700;
+    display: block;
+  }
+
+  .deadline-card .type {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  .deadline-card .desc {
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    margin-top: 0.5rem;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .contact-left {
+    padding: 6rem 5% 6rem 10%;
+    border-right: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .contact-right {
+    padding: 6rem 10% 6rem 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .contact-info-item:last-child { border-bottom: none; }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(201,168,76,0.1);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .contact-info-item strong {
+    display: block;
+    color: var(--white);
+    font-size: 0.9rem;
+    margin-bottom: 3px;
+  }
+
+  .contact-info-item span, .contact-info-item a {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.85rem;
+    text-decoration: none;
+    font-weight: 300;
+    display: block;
+  }
+
+  .contact-info-item a:hover { color: var(--gold); }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form select {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--white);
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    font-family: 'DM Sans', sans-serif;
+    border-radius: 2px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder {
+    color: rgba(255,255,255,0.3);
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .contact-form select option { background: var(--navy); }
+
+  .contact-form textarea { resize: vertical; min-height: 100px; }
+
+  .contact-form button {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border: none;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+
+  .contact-form button:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    background: #060E17;
+    padding: 2rem 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  footer p {
+    color: rgba(255,255,255,0.3);
+    font-size: 0.8rem;
+  }
+
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1rem;
+  }
+
+  .whatsapp-fab {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: #25D366;
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    z-index: 99;
+    transition: transform 0.2s;
+  }
+
+  .whatsapp-fab:hover { transform: scale(1.08); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .about-section { grid-template-columns: 1fr; gap: 3rem; }
+    .tax-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-section { grid-template-columns: 1fr; }
+    .contact-right { padding: 0 10% 6rem; }
+    .deadlines-grid { grid-template-columns: repeat(2, 1fr); }
+    nav .nav-links { display: none; }
+    section { padding: 4rem 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    Avenue Tax+ Audit
+    <span>KRA Authorised Agents · ICPAK Members</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#taxation">Taxation</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-badge">KRA Authorised Tax Agent</div>
+    <h1>
+      Beyond Compliance.<br>
+      <em>Impactful</em> Tax &amp;<br>
+      Audit Advisory.
+    </h1>
+    <p class="hero-sub">
+      We turn complexity into competitive strength — delivering full-spectrum tax, audit, and advisory services for businesses across Kenya.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a Consultation</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">30+</span>
+        <span class="stat-label">Years Combined</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">KRA Authorised</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">ICPAK</span>
+        <span class="stat-label">Certified</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card-stack">
+      <div class="hero-card">
+        <div class="hero-card-icon">📊</div>
+        <h3>Tax Advisory & Filing</h3>
+        <p>Corporate tax, VAT, PAYE, WHT — strategy-aligned compliance across all tax types in Kenya.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🔍</div>
+        <h3>Audit & Assurance</h3>
+        <p>Independent external audits that boost credibility, detect risk, and satisfy regulatory requirements.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">💼</div>
+        <h3>Management Consulting</h3>
+        <p>Strategic advisory on risk, operations, and financial structuring for growth-stage businesses.</p>
+      </div>
+    </div>
+    <div class="kra-seal">
+      <span>KRA<br>Auth'd<br>Agent</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="services-header">
+    <div>
+      <span class="section-tag">What We Do</span>
+      <h2 class="section-title">Professional Services<br>Built for Kenyan Business</h2>
+    </div>
+    <p class="section-sub">From SMEs to multinationals, we provide end-to-end tax, audit, and financial advisory under one roof.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <span class="service-icon">🧾</span>
+      <h3>Tax Agency & Advisory</h3>
+      <p>Authorised KRA representation across all tax matters including objections, ADR, and Tax Appeals Tribunal proceedings.</p>
+      <div class="service-tags">
+        <span class="service-tag">Corporate Tax</span>
+        <span class="service-tag">VAT</span>
+        <span class="service-tag">PAYE</span>
+        <span class="service-tag">WHT</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <span class="service-icon">📋</span>
+      <h3>Audit & Assurance</h3>
+      <p>Independent external audits compliant with IFRS and IAS, ensuring financial validity, fraud detection, and regulatory compliance.</p>
+      <div class="service-tags">
+        <span class="service-tag">External Audit</span>
+        <span class="service-tag">IFRS Compliance</span>
+        <span class="service-tag">Risk Review</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <span class="service-icon">📚</span>
+      <h3>Accounting & Bookkeeping</h3>
+      <p>Full-spectrum bookkeeping, GAAP-compliant financial reporting, quarterly management accounts, and bank reconciliations.</p>
+      <div class="service-tags">
+        <span class="service-tag">GAAP</span>
+        <span class="service-tag">Mgmt Accounts</span>
+        <span class="service-tag">Reconciliations</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <span class="service-icon">💰</span>
+      <h3>Payroll & Statutory Filing</h3>
+      <p>Monthly payroll computation, P9A processing, PAYE remittance, and full NSSF, NHIF, NITA, KEBS compliance management.</p>
+      <div class="service-tags">
+        <span class="service-tag">PAYE</span>
+        <span class="service-tag">NSSF/NHIF</span>
+        <span class="service-tag">P9A</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <span class="service-icon">🏦</span>
+      <h3>Financing & Banking Support</h3>
+      <p>Preparation of audited and projected financial statements, cash flow reports, and compliance documents to secure bank facilities.</p>
+      <div class="service-tags">
+        <span class="service-tag">Projected Statements</span>
+        <span class="service-tag">IAS/IFRS</span>
+        <span class="service-tag">Due Diligence</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <span class="service-icon">⚖️</span>
+      <h3>Management & Risk Consulting</h3>
+      <p>Strategic advisory on operations, mergers, restructuring, internal controls, and competitive risk landscape management.</p>
+      <div class="service-tags">
+        <span class="service-tag">Strategy</span>
+        <span class="service-tag">M&A</span>
+        <span class="service-tag">Risk Controls</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-left">
+    <span class="section-tag" style="color: var(--gold);">About Us</span>
+    <h2 class="section-title light">Nairobi-Based. East Africa–Focused.</h2>
+    <p class="section-sub light">
+      Established in 2024, Avenue Tax and Audit Associates is a fast-growing professional services firm committed to delivering excellence in tax, audit, and advisory. We are ICPAK members and KRA authorised tax agents.
+    </p>
+    <div class="about-features">
+      <div class="about-feature">
+        <div class="feature-dot"></div>
+        <div class="feature-text">
+          <strong>KRA Authorised Representation</strong>
+          <span>Mandated to represent taxpayers at all levels including Tax Appeals Tribunal and ADR</span>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="feature-dot"></div>
+        <div class="feature-text">
+          <strong>ICPAK Certified</strong>
+          <span>Full practising certificate of auditing in Kenya — held to the highest professional standards</span>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="feature-dot"></div>
+        <div class="feature-text">
+          <strong>Mission-Driven Firm</strong>
+          <span>Sustainable, impactful solutions that align strategy, operations, and compliance</span>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="feature-dot"></div>
+        <div class="feature-text">
+          <strong>Vision: Leading in East Africa</strong>
+          <span>Recognized for integrity, expertise, and commitment to client success across the region</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="about-cert">
+      <span class="cert-icon">🏛️</span>
+      <div class="cert-text">
+        <strong>ICPAK Member</strong>
+        <span>Institute of Certified Public Accountants of Kenya — Practicing Certificate of Auditing</span>
+      </div>
+    </div>
+    <div class="about-cert">
+      <span class="cert-icon">🔐</span>
+      <div class="cert-text">
+        <strong>KRA Authorised Tax Agent</strong>
+        <span>Mandated to represent taxpayers in all tax matters at all levels of Kenya's tax system</span>
+      </div>
+    </div>
+    <div class="about-cert">
+      <span class="cert-icon">📜</span>
+      <div class="cert-text">
+        <strong>Tax Procedures Act No. 29</strong>
+        <span>Full compliance with Kenya's primary tax procedural legislation governing taxpayer obligations</span>
+      </div>
+    </div>
+    <div class="about-cert">
+      <span class="cert-icon">⚖️</span>
+      <div class="cert-text">
+        <strong>ADR & Tax Appeals Tribunal</strong>
+        <span>Authorised to represent clients in Alternative Dispute Resolution and tribunal proceedings</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAXATION -->
+<section class="tax-section" id="taxation">
+  <span class="section-tag">Taxation</span>
+  <h2 class="section-title">Comprehensive Tax Services</h2>
+  <p class="section-sub">We assist local and multinational corporations in aligning tax strategy with business goals — from planning to dispute resolution.</p>
+
+  <div class="tax-grid">
+    <div class="tax-col">
+      <h3>Tax Services We Offer</h3>
+      <ul class="tax-list">
+        <li>Corporate Tax Computation</li>
+        <li>Value Added Tax (VAT) Audits</li>
+        <li>Customs and Excise Duty</li>
+        <li>Tax Refunds Processing</li>
+        <li>Tax Compliance Audits</li>
+        <li>Personal Tax</li>
+        <li>Business Tax Health Check</li>
+        <li>Exemption Certificate Application</li>
+        <li>Country & Cross-Border Tax Advisory</li>
+        <li>VAT Returns & E-Slip Generation</li>
+        <li>Monthly VAT/NIL Returns on iTax</li>
+        <li>Withholding VAT Management</li>
+      </ul>
+    </div>
+    <div class="tax-col">
+      <h3>Assessment Resolution Process</h3>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-line-wrap">
+            <div class="step-circle">1</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <strong>Document Submission</strong>
+            <span>We gather and submit all required documentation to support your tax position with the Commissioner</span>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-line-wrap">
+            <div class="step-circle">2</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <strong>Formal Objection Filing</strong>
+            <span>Filing a valid objection under Section 73(3), leading to formal correspondence and open dialogue</span>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-line-wrap">
+            <div class="step-circle">3</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <strong>ADR Process</strong>
+            <span>Alternative Dispute Resolution before the Tax Appeals Tribunal with authorised representation</span>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-line-wrap">
+            <div class="step-circle">4</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <strong>Conclusive Resolution</strong>
+            <span>All tax assessment matters resolved effectively, protecting your business from excessive tax liability</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients-section">
+  <span class="section-tag" style="color: var(--gold);">Who We Serve</span>
+  <h2 class="section-title light">Trusted Across Industries</h2>
+  <div class="clients-grid">
+    <span class="client-pill">Hospitals & Healthcare</span>
+    <span class="client-pill">Hotels & Restaurants</span>
+    <span class="client-pill">Schools & Colleges</span>
+    <span class="client-pill">NGOs & Trusts</span>
+    <span class="client-pill">SACCOs</span>
+    <span class="client-pill">Advocates</span>
+    <span class="client-pill">Architects</span>
+    <span class="client-pill">Property Developers</span>
+    <span class="client-pill">Partnerships</span>
+    <span class="client-pill">Foreign Branches</span>
+    <span class="client-pill">Limited Companies</span>
+  </div>
+</section>
+
+<!-- DEADLINES -->
+<section class="deadlines-section">
+  <span class="section-tag">Key Compliance Dates</span>
+  <h2 class="section-title">Statutory Deadlines</h2>
+  <div class="deadlines-grid">
+    <div class="deadline-card">
+      <span class="date">9th</span>
+      <span class="type">Monthly</span>
+      <p class="desc">PAYE remittance deadline each month</p>
+    </div>
+    <div class="deadline-card">
+      <span class="date">20th</span>
+      <span class="type">Monthly</span>
+      <p class="desc">Residential Rental Income (MRI) returns</p>
+    </div>
+    <div class="deadline-card">
+      <span class="date">Monthly</span>
+      <span class="type">Recurring</span>
+      <p class="desc">VAT returns filing on iTax portal</p>
+    </div>
+    <div class="deadline-card">
+      <span class="date">Quarterly</span>
+      <span class="type">Corporate</span>
+      <p class="desc">Corporation tax instalment payments</p>
+    </div>
+    <div class="deadline-card">
+      <span class="date">Monthly</span>
+      <span class="type">Statutory</span>
+      <p class="desc">NSSF, NHIF, NITA & KEBS contributions</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-left">
+    <span class="section-tag" style="color: var(--gold);">Get In Touch</span>
+    <h2 class="section-title light">Let's Solve Your<br>Tax Challenges</h2>
+    <p class="section-sub light" style="margin-top: 1rem;">
+      Whether you need tax filing, an audit, or complex advisory — our team is ready. Reach out through any channel below.
+    </p>
+    <div style="margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.25rem;">
+      <div class="contact-info-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <strong>Office Location</strong>
+          <span>Sundial Plaza, next to Delta Petrol Station</span>
+          <span>Eastern Bypass, Nairobi, Kenya</span>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <strong>Phone / WhatsApp</strong>
+          <a href="https://wa.me/254711500451">+254 711 500 451</a>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <strong>Email</strong>
+          <a href="mailto:info@avenuetaxauditassociates.co.ke">info@avenuetaxauditassociates.co.ke</a>
+          <a href="mailto:avenuetaxauditassociates@gmail.com">avenuetaxauditassociates@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <div>
+      <p style="color: var(--gold); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.5rem;">Send a Message</p>
+      <p style="color: rgba(255,255,255,0.4); font-size: 0.83rem;">We respond within 1 business day</p>
+    </div>
+    <div class="contact-form">
+      <input type="text" placeholder="Full Name">
+      <input type="email" placeholder="Email Address">
+      <input type="tel" placeholder="Phone Number">
+      <select>
+        <option value="" disabled selected>Service of Interest</option>
+        <option>Tax Advisory & Filing</option>
+        <option>Audit & Assurance</option>
+        <option>Accounting & Bookkeeping</option>
+        <option>Payroll Management</option>
+        <option>Banking & Financing Support</option>
+        <option>Tax Assessment / Objection</option>
+        <option>Management Consulting</option>
+      </select>
+      <textarea placeholder="Briefly describe your needs..."></textarea>
+      <button type="button">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Avenue Tax+ Audit Associates</div>
+  <p>© 2026 Avenue Tax & Audit Associates. All rights reserved. | ICPAK Member | KRA Authorised</p>
+  <p style="color: rgba(255,255,255,0.2);">Nairobi, Kenya</p>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/254711500451?text=Hi%2C%20I%20am%20interested%20in%20your%20services" class="whatsapp-fab" target="_blank" rel="noopener">💬</a>
+
+</body>
+</html>
